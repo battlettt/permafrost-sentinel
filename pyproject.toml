@@ -1,0 +1,23 @@
+[project]
+name = "permafrost-sentinel"
+version = "0.1.0"
+description = "Thaw depth, season forecast and frost-heave tilt alarms from a solar LoRa node at the edge of a northern runway."
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+gateway = ["pyserial>=3.5"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+permafrost = "permafrost.cli:main"
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["permafrost*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
