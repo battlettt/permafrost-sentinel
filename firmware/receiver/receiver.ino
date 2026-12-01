@@ -1,6 +1,6 @@
 // Permafrost Sentinel test gateway: an ESP32-S3 dev board with an RFM95W that prints every packet it hears
 // as one line over USB: PS,<hex>,<rssi dBm>,<snr dB>. `permafrost listen` stamps and logs them.
-// Libraries: RadioLib. Same radio settings as the node (see sentinel/config.h).
+// Libraries: RadioLib 7.x (8.0 changed begin()). Same radio settings as the node (see sentinel/config.h).
 
 #include <SPI.h>
 #include <RadioLib.h>

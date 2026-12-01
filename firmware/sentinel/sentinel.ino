@@ -2,7 +2,7 @@
 // Wakes once an hour, powers the sensors, reads five DS18B20 probes and the SCA3300 inclinometer,
 // sends one 29-byte LoRa packet, switches the sensors off and sleeps.
 //
-// Libraries (Arduino Library Manager): PowerFeather-SDK 2.x, OneWire, DallasTemperature, RadioLib.
+// Libraries (Arduino Library Manager): PowerFeather-SDK 2.x, OneWire, DallasTemperature, RadioLib 7.x (8.0 changed begin()).
 // Board: ESP32-S3 PowerFeather, revision V2 (Espressif ESP32 core 2.0.15 or newer).
 
 #include <PowerFeather.h>
@@ -109,7 +109,7 @@ static void print_roms() {
 void setup() {
   uint32_t t_wake = millis();
   Serial.begin(115200);
-  Board.init(BATTERY_MAH, BatteryType::Generic_LFP);
+  Board.init(BATTERY_MAH, Mainboard::BatteryType::Generic_LFP);
   Board.enableBatteryTempSense(true);
   Board.setSupplyMaintainVoltage(SOLAR_MPP_V);
   Board.setBatteryChargingMaxCurrent(CHARGE_MAX_MA);
