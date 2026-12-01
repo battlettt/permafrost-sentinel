@@ -20,5 +20,5 @@ jobs:
           arduino-cli core update-index
           arduino-cli core install esp32:esp32
           arduino-cli lib install PowerFeather-SDK OneWire DallasTemperature RadioLib
-      - run: arduino-cli compile --fqbn esp32:esp32:esp32s3 firmware/sentinel
+      - run: arduino-cli compile --fqbn esp32:esp32:esp32s3_powerfeather:Revision=V2 firmware/sentinel
       - run: arduino-cli compile --fqbn esp32:esp32:esp32s3 firmware/receiver
